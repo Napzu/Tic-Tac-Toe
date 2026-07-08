@@ -35,6 +35,12 @@ body {
   padding: 1.5rem;
 }
 
+#app {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
 .app {
   width: min(100%, 420px);
   display: flex;
@@ -88,13 +94,19 @@ h1 {
   transition: background 0.15s, color 0.15s;
 }
 
-.mode-btn:hover {
+.mode-btn:hover:not(:disabled) {
   color: var(--text);
 }
 
 .mode-btn.active {
   background: var(--accent);
   color: #fff;
+}
+
+.mode-btn:disabled,
+.reset-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 .reset-btn {
@@ -110,7 +122,7 @@ h1 {
   transition: background 0.15s, border-color 0.15s;
 }
 
-.reset-btn:hover {
+.reset-btn:hover:not(:disabled) {
   background: var(--surface-hover);
   border-color: var(--accent);
 }
